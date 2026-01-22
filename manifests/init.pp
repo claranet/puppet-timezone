@@ -51,7 +51,7 @@ class timezone (
   }
 
   # Debian and Enterprise Linux have differing ways of recording clock settings
-  case $::osfamily {
+  case $facts['os']['family'] {
     'Archlinux': {
         package { 'tzdata':
             ensure => present,
@@ -95,7 +95,7 @@ class timezone (
         }
     }
     'Linux': {
-      case $::operatingsystem {
+      case $facts['os']['name'] {
         'Amazon': {
           package { 'tzdata':
               ensure => present,
